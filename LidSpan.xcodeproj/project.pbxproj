@@ -1,0 +1,465 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 46;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0C77A40F6DB0DC477BBCA1BF /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A5AC2D6EC384FD6B49873034 /* Cocoa.framework */; };
+		1341E2314FE5F0BDE9888DAF /* com.stanleycocos.lidspan.daemon.plist in Embed LaunchDaemon Configuration */ = {isa = PBXBuildFile; fileRef = 5B6A1F368B5D56A813AB09B1 /* com.stanleycocos.lidspan.daemon.plist */; };
+		15F3F3D583BD24F8662CC1FD /* Cocoa.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A5AC2D6EC384FD6B49873034 /* Cocoa.framework */; };
+		546612FA4ADA12A65A9E24C6 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20D4722CF002F7C33CB157C7 /* main.swift */; };
+		5F89197012371247B74A2DD5 /* LidSpanApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9AE9BC040D75C5D543A84DF /* LidSpanApp.swift */; };
+		9315F852FF0CDCE5BADA80DD /* PowerState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 307B9312C5BF3B02D03DDF14 /* PowerState.swift */; };
+		B28F12F676E5D15C36C586FB /* PowerState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 307B9312C5BF3B02D03DDF14 /* PowerState.swift */; };
+		D3768F6B30DA27B5AB03D9E9 /* LidSpanDaemon in Embed Background Executable */ = {isa = PBXBuildFile; fileRef = FB2865652515060C68640937 /* LidSpanDaemon */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		54419E8DE2163A3C69B49B2C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 56BAD002B1C9992747D626B6 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 29A132B5C88566756781112B;
+			remoteInfo = LidSpanDaemon;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		7E1DBFB62E7A1095422BED34 /* Embed LaunchDaemon Configuration */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = Contents/Library/LaunchDaemons;
+			dstSubfolderSpec = 1;
+			files = (
+				1341E2314FE5F0BDE9888DAF /* com.stanleycocos.lidspan.daemon.plist in Embed LaunchDaemon Configuration */,
+			);
+			name = "Embed LaunchDaemon Configuration";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		88761FF06C0EDC6F34C47A16 /* Embed Background Executable */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 6;
+			files = (
+				D3768F6B30DA27B5AB03D9E9 /* LidSpanDaemon in Embed Background Executable */,
+			);
+			name = "Embed Background Executable";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		20D4722CF002F7C33CB157C7 /* main.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
+		307B9312C5BF3B02D03DDF14 /* PowerState.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PowerState.swift; sourceTree = "<group>"; };
+		58428630F522D8D9D50EF867 /* LidSpan.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LidSpan.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5B6A1F368B5D56A813AB09B1 /* com.stanleycocos.lidspan.daemon.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = com.stanleycocos.lidspan.daemon.plist; sourceTree = "<group>"; };
+		A5AC2D6EC384FD6B49873034 /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.0.sdk/System/Library/Frameworks/Cocoa.framework; sourceTree = DEVELOPER_DIR; };
+		C9AE9BC040D75C5D543A84DF /* LidSpanApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LidSpanApp.swift; sourceTree = "<group>"; };
+		FB2865652515060C68640937 /* LidSpanDaemon */ = {isa = PBXFileReference; includeInIndex = 0; path = LidSpanDaemon; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		01B77F8222A19BFB74CE2F7F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				0C77A40F6DB0DC477BBCA1BF /* Cocoa.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		5EE2B0DD2DCCA776A967B816 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				15F3F3D583BD24F8662CC1FD /* Cocoa.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		451D6C259F896A09C05FAB60 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				58428630F522D8D9D50EF867 /* LidSpan.app */,
+				FB2865652515060C68640937 /* LidSpanDaemon */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		73DACA53C133369354EB4006 = {
+			isa = PBXGroup;
+			children = (
+				451D6C259F896A09C05FAB60 /* Products */,
+				C2BCBA05D3925E11B55090DA /* Frameworks */,
+				EF3E770FCD3069969D0BAB8B /* LidSpan */,
+				843F4C5FDCB3DF973890642D /* LidSpanDaemon */,
+				E245BBBAE6C4B165AC5DF881 /* Shared */,
+			);
+			sourceTree = "<group>";
+		};
+		843F4C5FDCB3DF973890642D /* LidSpanDaemon */ = {
+			isa = PBXGroup;
+			children = (
+				20D4722CF002F7C33CB157C7 /* main.swift */,
+				5B6A1F368B5D56A813AB09B1 /* com.stanleycocos.lidspan.daemon.plist */,
+			);
+			name = LidSpanDaemon;
+			path = LidSpanDaemon;
+			sourceTree = "<group>";
+		};
+		C2BCBA05D3925E11B55090DA /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				E5091163D0915CC1772AD108 /* OS X */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		E245BBBAE6C4B165AC5DF881 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				307B9312C5BF3B02D03DDF14 /* PowerState.swift */,
+			);
+			name = Shared;
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		E5091163D0915CC1772AD108 /* OS X */ = {
+			isa = PBXGroup;
+			children = (
+				A5AC2D6EC384FD6B49873034 /* Cocoa.framework */,
+			);
+			name = "OS X";
+			sourceTree = "<group>";
+		};
+		EF3E770FCD3069969D0BAB8B /* LidSpan */ = {
+			isa = PBXGroup;
+			children = (
+				C9AE9BC040D75C5D543A84DF /* LidSpanApp.swift */,
+			);
+			name = LidSpan;
+			path = LidSpan;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		29A132B5C88566756781112B /* LidSpanDaemon */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 63008CCB248EAACF5906ED69 /* Build configuration list for PBXNativeTarget "LidSpanDaemon" */;
+			buildPhases = (
+				80A4C74E6DE0716C33E68681 /* Sources */,
+				5EE2B0DD2DCCA776A967B816 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = LidSpanDaemon;
+			productName = LidSpanDaemon;
+			productReference = FB2865652515060C68640937 /* LidSpanDaemon */;
+			productType = "com.apple.product-type.tool";
+		};
+		EDF74678F14D62D296138251 /* LidSpan */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = ADF96F403BCDF0EECF226157 /* Build configuration list for PBXNativeTarget "LidSpan" */;
+			buildPhases = (
+				752E7730007859F365DCB14A /* Sources */,
+				01B77F8222A19BFB74CE2F7F /* Frameworks */,
+				C4F97406372FEFA6AB0C11DE /* Resources */,
+				88761FF06C0EDC6F34C47A16 /* Embed Background Executable */,
+				7E1DBFB62E7A1095422BED34 /* Embed LaunchDaemon Configuration */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				E5432216A63BCBEC7862B076 /* PBXTargetDependency */,
+			);
+			name = LidSpan;
+			productName = LidSpan;
+			productReference = 58428630F522D8D9D50EF867 /* LidSpan.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		56BAD002B1C9992747D626B6 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+			};
+			buildConfigurationList = B030F7237B9646005DFF142D /* Build configuration list for PBXProject "LidSpan" */;
+			compatibilityVersion = "Xcode 3.2";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 73DACA53C133369354EB4006;
+			minimizedProjectReferenceProxies = 0;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 451D6C259F896A09C05FAB60 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				EDF74678F14D62D296138251 /* LidSpan */,
+				29A132B5C88566756781112B /* LidSpanDaemon */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		C4F97406372FEFA6AB0C11DE /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		752E7730007859F365DCB14A /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5F89197012371247B74A2DD5 /* LidSpanApp.swift in Sources */,
+				9315F852FF0CDCE5BADA80DD /* PowerState.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		80A4C74E6DE0716C33E68681 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				546612FA4ADA12A65A9E24C6 /* main.swift in Sources */,
+				B28F12F676E5D15C36C586FB /* PowerState.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		E5432216A63BCBEC7862B076 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			name = LidSpanDaemon;
+			target = 29A132B5C88566756781112B /* LidSpanDaemon */;
+			targetProxy = 54419E8DE2163A3C69B49B2C /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		0D7E2D4EE74911BA4342543F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		8D6919E274FB6077036088D0 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		8E8F30B61AD5C6E736DFFB01 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "-";
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.stanleycocos.lidspan;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		B0616AC370E3EB2138819CDF /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				ENABLE_HARDENED_RUNTIME = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.stanleycocos.lidspan.daemon;
+				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		DB8D8BFB7B681357D11A1685 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_IDENTITY = "-";
+				ENABLE_HARDENED_RUNTIME = YES;
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.stanleycocos.lidspan.daemon;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+		F25C086330EB134B2FDD1C55 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "-";
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_HARDENED_RUNTIME = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = "$(inherited) @executable_path/../Frameworks";
+				MACOSX_DEPLOYMENT_TARGET = 13.0;
+				MARKETING_VERSION = 0.1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.stanleycocos.lidspan;
+				SDKROOT = macosx;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		63008CCB248EAACF5906ED69 /* Build configuration list for PBXNativeTarget "LidSpanDaemon" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				DB8D8BFB7B681357D11A1685 /* Release */,
+				B0616AC370E3EB2138819CDF /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		ADF96F403BCDF0EECF226157 /* Build configuration list for PBXNativeTarget "LidSpan" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F25C086330EB134B2FDD1C55 /* Release */,
+				8E8F30B61AD5C6E736DFFB01 /* Debug */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B030F7237B9646005DFF142D /* Build configuration list for PBXProject "LidSpan" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				0D7E2D4EE74911BA4342543F /* Debug */,
+				8D6919E274FB6077036088D0 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 56BAD002B1C9992747D626B6 /* Project object */;
+}
