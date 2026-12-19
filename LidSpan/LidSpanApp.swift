@@ -2,37 +2,63 @@ import AppKit
 import Combine
 import ServiceManagement
 import SwiftUI
+import os
 
 @main
 struct LidSpanApp: App {
     static let service = SMAppService.daemon(plistName: "com.stanleycocos.lidspan.daemon.plist")
+    @NSApplicationDelegateAdaptor private var menuBar: MenuBarController
 
     var body: some Scene {
-        Window("LidSpan", id: "status") { ServiceWindow() }
-            .windowResizability(.contentSize)
-
-        MenuBarExtra("LidSpan", systemImage: "laptopcomputer") {
-            StatusMenu()
+        Window("LidSpan", id: "status") {
+            ServiceWindow { openStatusWindow in
+                menuBar.openStatusWindow = openStatusWindow
+            }
         }
+        .windowResizability(.contentSize)
     }
 }
 
-private struct StatusMenu: View {
-    @Environment(\.openWindow) private var openWindow
+@MainActor
+private final class MenuBarController: NSObject, NSApplicationDelegate {
+    private var statusItem: NSStatusItem?
+    var openStatusWindow: (() -> Void)?
 
-    var body: some View {
-        Button("打开 LidSpan") {
-            openWindow(id: "status")
-            if #available(macOS 14.0, *) {
-                NSApp.activate()
+    func applicationDidFinishLaunching(_ notification: Notification) {
+        let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
+        item.autosaveName = "LidSpan.Status"
+        item.button?.title = "LidSpan"
+        item.button?.toolTip = "打开 LidSpan"
+        item.button?.target = self
+        item.button?.action = #selector(showStatusWindow)
+        statusItem = item
+
+        #if DEBUG
+        DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
+            let log = Logger(subsystem: "com.stanleycocos.lidspan", category: "menu-bar")
+            if let window = item.button?.window {
+                let frame = NSStringFromRect(window.frame)
+                log.notice("Status item frame: \(frame, privacy: .public), on screen: \(window.screen != nil), visible: \(window.isVisible)")
             } else {
-                NSApp.activate(ignoringOtherApps: true)
+                log.notice("The status item button has no window.")
             }
+        }
+        #endif
+    }
+
+    @objc private func showStatusWindow() {
+        openStatusWindow?()
+        if #available(macOS 14.0, *) {
+            NSApp.activate()
+        } else {
+            NSApp.activate(ignoringOtherApps: true)
         }
     }
 }
 
 private struct ServiceWindow: View {
+    let connectMenuBar: (@escaping () -> Void) -> Void
+    @Environment(\.openWindow) private var openWindow
     @StateObject private var model = ServiceModel()
     private let refresh = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
@@ -61,6 +87,7 @@ private struct ServiceWindow: View {
         }
         .padding(24)
         .frame(width: 460)
+        .onAppear { connectMenuBar { openWindow(id: "status") } }
         .onReceive(refresh) { _ in model.refreshStatus() }
     }
 }
