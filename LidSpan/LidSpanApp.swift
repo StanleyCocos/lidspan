@@ -2,7 +2,6 @@ import AppKit
 import Combine
 import ServiceManagement
 import SwiftUI
-import os
 
 @main
 struct LidSpanApp: App {
@@ -25,25 +24,30 @@ private final class MenuBarController: NSObject, NSApplicationDelegate {
     var openStatusWindow: (() -> Void)?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
-        item.autosaveName = "LidSpan.Status"
-        item.button?.title = "LidSpan"
+        let autosaveName = "LidSpan.Status"
+        if #available(macOS 26.0, *) {
+            // Seed AppKit's saved position to avoid starting under the notch on crowded menu bars.
+            // Leave an existing position in place so users can rearrange the item.
+            let positionKey = "NSStatusItem Preferred Position \(autosaveName)"
+            let defaults = UserDefaults.standard
+            if defaults.object(forKey: positionKey) == nil {
+                defaults.set(300.0, forKey: positionKey)
+            }
+        }
+
+        let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
+        item.autosaveName = autosaveName
+        if let image = NSImage(systemSymbolName: "bolt.circle.fill", accessibilityDescription: "LidSpan") {
+            image.isTemplate = true
+            item.button?.image = image
+        } else {
+            item.button?.title = "LS"
+        }
+        item.button?.setAccessibilityLabel("LidSpan")
         item.button?.toolTip = "打开 LidSpan"
         item.button?.target = self
         item.button?.action = #selector(showStatusWindow)
         statusItem = item
-
-        #if DEBUG
-        DispatchQueue.main.asyncAfter(deadline: .now() + 2) {
-            let log = Logger(subsystem: "com.stanleycocos.lidspan", category: "menu-bar")
-            if let window = item.button?.window {
-                let frame = NSStringFromRect(window.frame)
-                log.notice("Status item frame: \(frame, privacy: .public), on screen: \(window.screen != nil), visible: \(window.isVisible)")
-            } else {
-                log.notice("The status item button has no window.")
-            }
-        }
-        #endif
     }
 
     @objc private func showStatusWindow() {
