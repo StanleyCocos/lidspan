@@ -1,3 +1,4 @@
+import AppKit
 import Combine
 import ServiceManagement
 import SwiftUI
@@ -7,8 +8,27 @@ struct LidSpanApp: App {
     static let service = SMAppService.daemon(plistName: "com.stanleycocos.lidspan.daemon.plist")
 
     var body: some Scene {
-        WindowGroup("LidSpan") { ServiceWindow() }
+        Window("LidSpan", id: "status") { ServiceWindow() }
             .windowResizability(.contentSize)
+
+        MenuBarExtra("LidSpan", systemImage: "laptopcomputer") {
+            StatusMenu()
+        }
+    }
+}
+
+private struct StatusMenu: View {
+    @Environment(\.openWindow) private var openWindow
+
+    var body: some View {
+        Button("打开 LidSpan") {
+            openWindow(id: "status")
+            if #available(macOS 14.0, *) {
+                NSApp.activate()
+            } else {
+                NSApp.activate(ignoringOtherApps: true)
+            }
+        }
     }
 }
 
