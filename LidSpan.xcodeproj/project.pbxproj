@@ -14,6 +14,7 @@
 		5F89197012371247B74A2DD5 /* LidSpanApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9AE9BC040D75C5D543A84DF /* LidSpanApp.swift */; };
 		9315F852FF0CDCE5BADA80DD /* PowerState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 307B9312C5BF3B02D03DDF14 /* PowerState.swift */; };
 		B28F12F676E5D15C36C586FB /* PowerState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 307B9312C5BF3B02D03DDF14 /* PowerState.swift */; };
+		B63CDBCD5590DFA2CFB2EEA2 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 97D6DBD7E76DD544746FC173 /* Assets.xcassets */; };
 		D3768F6B30DA27B5AB03D9E9 /* LidSpanDaemon in Embed Background Executable */ = {isa = PBXBuildFile; fileRef = FB2865652515060C68640937 /* LidSpanDaemon */; settings = {ATTRIBUTES = (CodeSignOnCopy, ); }; };
 /* End PBXBuildFile section */
 
@@ -57,6 +58,7 @@
 		307B9312C5BF3B02D03DDF14 /* PowerState.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = PowerState.swift; sourceTree = "<group>"; };
 		58428630F522D8D9D50EF867 /* LidSpan.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LidSpan.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		5B6A1F368B5D56A813AB09B1 /* com.stanleycocos.lidspan.daemon.plist */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.xml; path = com.stanleycocos.lidspan.daemon.plist; sourceTree = "<group>"; };
+		97D6DBD7E76DD544746FC173 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A5AC2D6EC384FD6B49873034 /* Cocoa.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = Cocoa.framework; path = Platforms/MacOSX.platform/Developer/SDKs/MacOSX15.0.sdk/System/Library/Frameworks/Cocoa.framework; sourceTree = DEVELOPER_DIR; };
 		C9AE9BC040D75C5D543A84DF /* LidSpanApp.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = LidSpanApp.swift; sourceTree = "<group>"; };
 		FB2865652515060C68640937 /* LidSpanDaemon */ = {isa = PBXFileReference; includeInIndex = 0; path = LidSpanDaemon; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -141,6 +143,7 @@
 			isa = PBXGroup;
 			children = (
 				C9AE9BC040D75C5D543A84DF /* LidSpanApp.swift */,
+				97D6DBD7E76DD544746FC173 /* Assets.xcassets */,
 			);
 			name = LidSpan;
 			path = LidSpan;
@@ -220,6 +223,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				B63CDBCD5590DFA2CFB2EEA2 /* Assets.xcassets in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -375,7 +379,6 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_IDENTITY = "-";
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;
@@ -415,7 +418,6 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_IDENTITY = "-";
 				COMBINE_HIDPI_IMAGES = YES;
 				CURRENT_PROJECT_VERSION = 1;

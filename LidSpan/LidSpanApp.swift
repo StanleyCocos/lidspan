@@ -67,32 +67,89 @@ private struct ServiceWindow: View {
     private let refresh = Timer.publish(every: 1, on: .main, in: .common).autoconnect()
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 16) {
-            Text("后台注册验证").font(.headline)
-            LabeledContent("供电", value: model.power.label)
-            LabeledContent("后台批准", value: model.serviceLabel)
-            Text("此验证包只记录供电变化和后台启动，睡眠设置保持原样。")
+        VStack(alignment: .leading, spacing: 18) {
+            header
+            HStack(spacing: 12) {
+                statusCard("当前供电", value: model.power.label,
+                           symbol: model.power == .adapter ? "bolt.fill" : "battery.50percent",
+                           color: .teal)
+                statusCard("后台服务批准", value: model.serviceLabel,
+                           symbol: model.status == .enabled ? "checkmark.shield.fill" : "shield",
+                           color: model.status == .requiresApproval ? .orange : .blue)
+            }
+
+            Label("当前为验证版，系统睡眠设置保持原样。", systemImage: "info.circle")
+                .font(.callout)
                 .foregroundStyle(.secondary)
 
             if let errorMessage = model.errorMessage {
-                Text(errorMessage).foregroundStyle(.red)
+                Label(errorMessage, systemImage: "exclamationmark.circle")
+                    .font(.callout)
+                    .foregroundStyle(.red)
             }
 
-            HStack {
+            Divider()
+            HStack(spacing: 10) {
+                Button("后台设置…") { SMAppService.openSystemSettingsLoginItems() }
+                Spacer()
                 if model.status == .enabled || model.status == .requiresApproval {
                     Button("取消注册") { model.updateRegistration(register: false) }
                 } else {
                     Button("注册后台服务") { model.updateRegistration(register: true) }
-                }
-                if model.status == .requiresApproval {
-                    Button("打开系统设置") { SMAppService.openSystemSettingsLoginItems() }
+                        .buttonStyle(.borderedProminent)
                 }
             }
+            .controlSize(.large)
         }
         .padding(24)
-        .frame(width: 460)
+        .frame(width: 500)
         .onAppear { connectMenuBar { openWindow(id: "status") } }
         .onReceive(refresh) { _ in model.refreshStatus() }
+    }
+
+    private var header: some View {
+        HStack(spacing: 14) {
+            Image(nsImage: NSApp.applicationIconImage)
+                .resizable()
+                .aspectRatio(contentMode: .fit)
+                .frame(width: 64, height: 64)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 4) {
+                Text("LidSpan")
+                    .font(.system(size: 25, weight: .semibold))
+                Text("供电与后台服务")
+                    .font(.callout)
+                    .foregroundStyle(.white.opacity(0.76))
+            }
+            Spacer(minLength: 0)
+        }
+        .foregroundStyle(.white)
+        .padding(.horizontal, 18)
+        .padding(.vertical, 15)
+        .background {
+            RoundedRectangle(cornerRadius: 16)
+                .fill(LinearGradient(
+                    colors: [Color(red: 0.06, green: 0.12, blue: 0.23),
+                             Color(red: 0.06, green: 0.25, blue: 0.29)],
+                    startPoint: .leading, endPoint: .trailing
+                ))
+        }
+    }
+
+    private func statusCard(_ title: String, value: String, symbol: String, color: Color) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            Label {
+                Text(title).foregroundStyle(.secondary)
+            } icon: {
+                Image(systemName: symbol).foregroundStyle(color)
+            }
+            .font(.callout)
+            Text(value).font(.headline)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(16)
+        .background(Color.primary.opacity(0.05), in: RoundedRectangle(cornerRadius: 12))
+        .accessibilityElement(children: .combine)
     }
 }
 
